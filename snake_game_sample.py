@@ -117,9 +117,9 @@ def draw():
             game_over = False
             print(game_over)
             snake = [(10, 7), (9, 7), (8, 7)]
-            dx, dy = -1, 0
             point = 0
             speed = 0.2
+            bx, by = -1, 0
             place_food()
         if pyxel.btnp(pyxel.KEY_ESCAPE):
             pyxel.quit()
