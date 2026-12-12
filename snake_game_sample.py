@@ -83,7 +83,7 @@ def update():
     # エサを食べたかどうか
     if (new_x, new_y) == food and game_over == False:
         point += pointup
-        if speed == 0.125:
+        if speed <= 0.15:
             pointup+=1  # スコアを増やす
         speed -=0.005   # スピードを上げる
         # 体を伸ばす
