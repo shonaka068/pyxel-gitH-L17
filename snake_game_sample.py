@@ -94,7 +94,7 @@ def update():
 
 
 def draw():
-    global game_over, snake,point, speed, bx, by, pointup
+    global game_over, snake,point, speed, bx, by, pointup,new_x, new_y
     pyxel.cls(0)
 
     # エサの描画
@@ -119,7 +119,9 @@ def draw():
             snake = [(10, 7), (9, 7), (8, 7)]
             point = 0
             speed = 0.2
-            bx, by = -1, 0
+            head_x, head_y = snake[0]
+            new_x = head_x + dx
+            new_y = head_y + dy
             place_food()
         if pyxel.btnp(pyxel.KEY_ESCAPE):
             pyxel.quit()
