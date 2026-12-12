@@ -12,9 +12,12 @@ GRID_W = W // CELL  # 20
 GRID_H = H // CELL  # 15
 
 # スネークの初期状態（マス単位で管理）
-snake = [(10, 7), (9, 7), (8, 7)]  # (x, y) のタプルのリスト
+snake = [(10, 7), (9, 7), (8, 7)]
+REsnake=[(10, 7), (9, 7), (8, 7)]  # (x, y) のタプルのリスト
 dx = 1  # 移動方向（x）
 dy = 0  # 移動方向（y）
+
+point = 0  # スコア
 
 # エサ
 food = (5, 5)
@@ -37,16 +40,16 @@ def place_food():
 
 
 def update():
-    global dx, dy, last_move_time, game_over
+    global dx, dy, last_move_time, game_over, point, snake, REsnake
 
     # 方向転換（逆走は不可にしている）
-    if pyxel.btnp(pyxel.KEY_LEFT) and dx != 1:
+    if pyxel.btnp(pyxel.KEY_LEFT) and dx != 1 and game_over == False:
         dx, dy = -1, 0
-    if pyxel.btnp(pyxel.KEY_RIGHT) and dx != -1:
+    if pyxel.btnp(pyxel.KEY_RIGHT) and dx != -1 and game_over == False:
         dx, dy = 1, 0
-    if pyxel.btnp(pyxel.KEY_UP) and dy != 1:
+    if pyxel.btnp(pyxel.KEY_UP) and dy != 1 and game_over == False:
         dx, dy = 0, -1
-    if pyxel.btnp(pyxel.KEY_DOWN) and dy != -1:
+    if pyxel.btnp(pyxel.KEY_DOWN) and dy != -1 and game_over == False:
         dx, dy = 0, 1
 
     now = time.time()
@@ -77,6 +80,8 @@ def update():
 
     # エサを食べたかどうか
     if (new_x, new_y) == food:
+        point += 1 # スコアを増やす
+        print("Score:", point)  # スコアを表示
         # 体を伸ばす
         place_food()
     else:
@@ -85,6 +90,7 @@ def update():
 
 
 def draw():
+    global game_over, snake, REsnake
     pyxel.cls(0)
 
     # エサの描画
@@ -96,6 +102,14 @@ def draw():
         color = 11 if i == 0 else 7  # 頭だけ色を変える
         pyxel.rect(x * CELL, y * CELL, CELL, CELL, color)
 
+    if game_over==True:
+        pyxel.text(W // 2 - 30, H // 2, "GAME OVER", 8)
+        pyxel.text(W // 2 - 40, H // 2 + 10, "Press R to Restart", 8)
+
+        if pyxel.btnp(pyxel.KEY_R):
+            game_over = False
+            print(game_over)
+            
 
 # ゲーム開始
 pyxel.init(W, H, title="Snake Sample")
